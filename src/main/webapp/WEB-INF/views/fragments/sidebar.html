@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="ns-sidebar" th:fragment="sidebar(categories, topItems, categoryId)">
+
+    <div class="ns-sidebar-block">
+        <h4 th:text="#{sidebar.categories}">Categories</h4>
+        <ul class="ns-sidebar-list">
+            <li>
+                <a th:href="@{/items}" th:classappend="${categoryId == null} ? 'active'" th:text="#{item.allCategories}">All categories</a>
+            </li>
+            <li th:each="c : ${categories}">
+                <a th:href="@{/items(categoryId=${c.categoryId})}"
+                   th:classappend="${categoryId == c.categoryId} ? 'active'" th:text="${c.name}"></a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="ns-sidebar-block" th:if="${topItems != null and !#lists.isEmpty(topItems)}">
+        <h4 th:text="#{sidebar.trending}">Trending now</h4>
+        <ul class="ns-sidebar-list ns-sidebar-trending">
+            <li th:each="t : ${topItems}">
+                <a th:href="@{/items/{id}(id=${t.itemId})}">
+                    <span th:text="${t.title}"></span>
+                    <span class="count" th:text="${t.bookingCount}"></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="ns-sidebar-block">
+        <h4 th:text="#{sidebar.howItWorks}">How it works</h4>
+        <ol class="ns-sidebar-steps">
+            <li th:text="#{sidebar.step1}">Find something nearby</li>
+            <li th:text="#{sidebar.step2}">Book it for the dates you need</li>
+            <li th:text="#{sidebar.step3}">Return it, leave a review</li>
+        </ol>
+    </div>
+
+    <a class="btn btn-primary w-100" th:href="@{/items/manage/new}" th:text="#{sidebar.listItem}">List your item</a>
+</aside>
+</body>
+</html>

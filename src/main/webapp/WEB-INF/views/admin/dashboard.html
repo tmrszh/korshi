@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <h2 class="ns-section-title" th:text="#{nav.admin}">Admin</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="ns-stat">
+                <span class="num" th:text="${totalUsers}">0</span>
+                <span class="label">Registered users</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="ns-stat">
+                <span class="num" th:text="${totalItems}">0</span>
+                <span class="label">Listed items</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="ns-stat">
+                <span class="num" th:text="${totalBookings}">0</span>
+                <span class="label">Total bookings</span>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="ns-section-title" style="font-size:1.1rem;">Most requested items</h3>
+    <table class="table ns-table">
+        <thead><tr><th>Item</th><th>Bookings</th></tr></thead>
+        <tbody>
+        <tr th:each="topItem : ${mostRequested}">
+            <td><a th:href="@{/items/{id}(id=${topItem.itemId})}" th:text="${topItem.title}"></a></td>
+            <td th:text="${topItem.bookingCount}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(mostRequested)}"><td colspan="2" style="color:var(--ink-soft)">No bookings yet.</td></tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-secondary mt-2" th:href="@{/admin/users}">Manage users →</a>
+</div>
+</body>
+</html>

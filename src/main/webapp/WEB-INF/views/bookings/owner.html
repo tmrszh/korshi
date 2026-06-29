@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Booking requests')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <h2 class="ns-section-title" th:text="#{nav.ownerBookings}">Booking requests</h2>
+    <table class="table ns-table">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th th:text="#{item.startDate}">Start</th>
+            <th th:text="#{item.endDate}">End</th>
+            <th th:text="#{booking.total}">Total</th>
+            <th th:text="#{booking.status}">Status</th>
+            <th th:text="#{common.actions}">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${bookings}">
+            <td th:text="${b.bookingId}"></td>
+            <td th:text="${b.startDate}"></td>
+            <td th:text="${b.endDate}"></td>
+            <td th:text="${b.totalPrice}"></td>
+            <td><span class="ns-badge" th:class="'ns-badge ns-badge-' + ${#strings.toLowerCase(b.status)}" th:text="${b.status}"></span></td>
+            <td class="d-flex gap-2">
+                <form th:if="${b.status.name() == 'PENDING'}" th:action="@{/bookings/{id}/approve(id=${b.bookingId})}" method="post">
+                    <button type="submit" class="btn btn-sm btn-success" th:text="#{booking.approve}">Approve</button>
+                </form>
+                <form th:if="${b.status.name() == 'APPROVED'}" th:action="@{/bookings/{id}/return(id=${b.bookingId})}" method="post">
+                    <button type="submit" class="btn btn-sm btn-secondary" th:text="#{booking.return}">Return</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

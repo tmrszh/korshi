@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Server error')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <div class="ns-card" style="max-width:520px;">
+        <h2>Server error</h2>
+        <p class="card-text" th:text="${message}"></p>
+        <a class="btn btn-primary" th:href="@{/items}">Back to items</a>
+    </div>
+</div>
+</body>
+</html>

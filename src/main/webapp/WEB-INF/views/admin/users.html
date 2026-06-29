@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <h2 class="ns-section-title" th:text="#{nav.admin}">Admin</h2>
+    <table class="table ns-table">
+        <thead>
+        <tr><th>Email</th><th>Name</th><th>Role</th><th>Blocked</th><th th:text="#{common.actions}">Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.fullName}"></td>
+            <td th:text="${u.role}"></td>
+            <td th:text="${u.blocked}"></td>
+            <td>
+                <form th:if="${!u.blocked}" th:action="@{/admin/users/{id}/block(id=${u.userId})}" method="post">
+                    <button type="submit" class="btn btn-sm btn-danger">Block</button>
+                </form>
+                <form th:if="${u.blocked}" th:action="@{/admin/users/{id}/unblock(id=${u.userId})}" method="post">
+                    <button type="submit" class="btn btn-sm btn-secondary">Unblock</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <nav th:if="${totalPages > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:each="p : ${#numbers.sequence(1, totalPages)}" th:classappend="${p == currentPage} ? 'active'">
+                <a class="page-link" th:href="@{/admin/users(page=${p})}" th:text="${p}"></a>
+            </li>
+        </ul>
+    </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My items')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <h2 class="ns-section-title" th:text="#{nav.myItems}">My items</h2>
+    <table class="table ns-table">
+        <thead>
+        <tr>
+            <th></th>
+            <th th:text="#{item.title}">Title</th>
+            <th th:text="#{item.pricePerDay}">Price</th>
+            <th th:text="#{item.deposit}">Deposit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${items}">
+            <td style="width:64px;">
+                <img th:if="${item.imagePath != null}" th:src="${item.imagePath}" alt=""
+                     style="width:48px; height:48px; border-radius:8px; object-fit:cover;"/>
+            </td>
+            <td><a th:href="@{/items/{id}(id=${item.itemId})}" th:text="${item.title}"></a></td>
+            <td th:text="${item.pricePerDay}"></td>
+            <td th:text="${item.depositAmount}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

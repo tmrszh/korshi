@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container" style="max-width:420px;">
+    <div class="ns-card">
+        <h2 class="ns-section-title" th:text="#{auth.loginTitle}">Log in</h2>
+        <div class="ns-alert mb-3" th:if="${error}" th:text="${error}"></div>
+        <form th:action="@{/auth/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label" th:text="#{auth.email}">Email</label>
+                <input type="email" name="email" class="form-control" required="required"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" th:text="#{auth.password}">Password</label>
+                <input type="password" name="password" class="form-control" required="required"/>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mb-2" th:text="#{auth.submitLogin}">Log in</button>
+            <a th:href="@{/auth/register}" class="d-block text-center" th:text="#{nav.register}">Register</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

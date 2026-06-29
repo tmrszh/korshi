@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Item')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <div class="row g-4">
+        <div class="col-md-7">
+            <img th:if="${item.imagePath != null}" th:src="${item.imagePath}" class="ns-detail-img" alt=""/>
+            <div th:if="${item.imagePath == null}" class="ns-detail-img-placeholder">No photo yet</div>
+
+            <div class="ns-card">
+                <div class="ns-card-body">
+                    <h2 th:text="${item.title}">Title</h2>
+                    <p class="ns-stars" th:if="${averageRating > 0}">
+                        <span th:text="${'★'.repeat(T(java.lang.Math).ceil(averageRating).intValue())}"></span>
+                        <span style="color:var(--ink-soft); font-size:0.85rem;" th:text="'(' + ${#numbers.formatDecimal(averageRating, 1, 1)} + ' avg, ' + ${#lists.size(reviews)} + ' reviews)'"></span>
+                    </p>
+                    <p class="card-text" th:text="${item.description}">Description</p>
+                    <div class="d-flex gap-3 mb-3 flex-wrap">
+                        <span class="ns-price" th:text="#{item.pricePerDay} + ': ' + ${item.pricePerDay}"></span>
+                        <span class="ns-price" th:text="#{item.deposit} + ': ' + ${item.depositAmount}"></span>
+                    </div>
+                    <p style="color:var(--ink-soft)">Available copies: <strong th:text="${#lists.size(copies)}"></strong></p>
+
+                    <form th:action="@{/bookings/create}" method="post" class="row g-3 mt-2">
+                        <input type="hidden" name="itemId" th:value="${item.itemId}"/>
+                        <input type="hidden" name="formToken" th:value="${formToken}"/>
+                        <div class="col-6">
+                            <label class="form-label" th:text="#{item.startDate}">Start</label>
+                            <input type="date" name="startDate" class="form-control" required="required"/>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" th:text="#{item.endDate}">End</label>
+                            <input type="date" name="endDate" class="form-control" required="required"/>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <button type="submit" class="btn btn-primary" th:text="#{item.book}">Book</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <h3 class="ns-section-title" style="font-size:1.2rem;">Reviews</h3>
+            <p th:if="${#lists.isEmpty(reviews)}" style="color:var(--ink-soft)">No reviews yet — be the first to rent it.</p>
+            <div class="ns-card mb-3" th:each="r : ${reviews}">
+                <div class="ns-card-body">
+                    <span class="ns-stars" th:text="${'★'.repeat(r.rating)}"></span>
+                    <p class="card-text mb-0" th:text="${r.comment}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

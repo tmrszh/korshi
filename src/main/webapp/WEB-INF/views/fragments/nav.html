@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="ns-navbar mb-4" th:fragment="nav">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a class="ns-brand" th:href="@{/items}">
+            <img th:src="@{/resources/images/logo.svg}" alt="" width="32" height="32"/>
+            <span>Körshi</span>
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <a class="ns-link" th:href="@{/items}" th:text="#{nav.items}">Items</a>
+            <a th:if="${session.currentUser != null}" class="ns-link" th:href="@{/items/manage/mine}" th:text="#{nav.myItems}">My items</a>
+            <a class="ns-link" th:href="@{/bookings/mine}" th:text="#{nav.myBookings}">My bookings</a>
+            <a class="ns-link" th:href="@{/bookings/owner}" th:text="#{nav.ownerBookings}">Requests</a>
+            <a class="ns-link" th:href="@{/admin/dashboard}" th:text="#{nav.admin}">Admin</a>
+            <span style="color:var(--line)">/</span>
+            <a class="ns-link lang" th:href="@{/items(lang='en')}">EN</a>
+            <a class="ns-link lang" th:href="@{/items(lang='ru')}">RU</a>
+            <a class="ns-link lang" th:href="@{/items(lang='kk')}">KK</a>
+            <span style="color:var(--line)">/</span>
+            <a class="ns-link" th:href="@{/auth/login}" th:text="#{nav.login}">Login</a>
+            <form th:action="@{/auth/logout}" method="post" class="d-inline">
+                <button type="submit" class="ns-link logout" th:text="#{nav.logout}">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

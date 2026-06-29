@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Items')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+
+    <div class="ns-hero">
+        <div class="ns-hero-content">
+            <span class="kicker">Borrow, don't buy</span>
+            <h2 th:text="#{nav.items}">Browse items</h2>
+            <p>Drills, tents, bikes — your neighbors already own them. Borrow instead of buying something you'll use once.</p>
+        </div>
+    </div>
+
+    <div class="ns-layout">
+        <div th:replace="~{fragments/sidebar :: sidebar(${categories}, ${topItems}, ${categoryId})}"></div>
+
+        <div class="ns-main">
+            <form method="get" th:action="@{/items}" class="ns-searchbar">
+                <input type="text" name="q" th:value="${q}" class="form-control" style="max-width:280px;" placeholder="Search by title…"/>
+                <select name="categoryId" class="form-select" style="max-width:220px;">
+                    <option value="" th:text="#{item.allCategories}">All categories</option>
+                    <option th:each="c : ${categories}" th:value="${c.categoryId}"
+                            th:selected="${c.categoryId == categoryId}" th:text="${c.name}"></option>
+                </select>
+                <button type="submit" class="btn btn-secondary">Search</button>
+                <a class="btn btn-primary ms-auto" th:href="@{/items/manage/new}" th:text="#{item.create}">Add item</a>
+            </form>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" th:each="item : ${items}">
+                    <div class="ns-card">
+                        <img th:if="${item.imagePath != null}" th:src="${item.imagePath}" class="ns-card-img" alt=""/>
+                        <div th:if="${item.imagePath == null}" class="ns-card-img-placeholder">No photo</div>
+                        <div class="ns-card-body">
+                            <h5 class="card-title" th:text="${item.title}">Title</h5>
+                            <p class="card-text" th:text="${item.description}">Description</p>
+                            <div class="ns-price" th:text="${item.pricePerDay} + ' / day'"></div>
+                            <div>
+                                <a class="btn btn-primary btn-sm" th:href="@{/items/{id}(id=${item.itemId})}">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav th:if="${totalPages > 1}" class="mt-4">
+                <ul class="pagination">
+                    <li class="page-item" th:each="p : ${#numbers.sequence(1, totalPages)}"
+                        th:classappend="${p == currentPage} ? 'active'">
+                        <a class="page-link" th:href="@{/items(page=${p}, categoryId=${categoryId}, q=${q})}" th:text="${p}"></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+</body>
+</html>
